@@ -1,0 +1,197 @@
+/* ==== GLOBAL ==== */
+:root {
+    --primary: #0d6efd; /* Biru Primer */
+    --accent: #ffc107; /* Kuning Akses (untuk tombol & aktif) */
+    --bg: #f4f6fb;
+    --text: #222;
+    --card-bg: #fff;
+    --secondary-card: #e8f0fe; /* Background kartu info */
+}
+
+body.dark {
+    --bg: #1a1d24;
+    --text: #eee;
+    --card-bg: #2a2f3a;
+    --secondary-card: #3b4453;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ==== NAVBAR ==== */
+.navbar-pro {
+    background: var(--primary);
+    padding: 15px 25px;
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.toggle-sidebar-btn {
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* ==== LAYOUT ==== */
+.wrapper {
+    display: flex;
+    margin-top: 70px;
+    min-height: calc(100vh - 70px);
+}
+
+/* ==== SIDEBAR (Fixed Height & Position) ==== */
+.sidebar {
+    width: 230px;
+    /* Dibuat scrollable agar tidak terpotong */
+    height: calc(100vh - 70px); 
+    background: var(--card-bg);
+    padding-top: 20px;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.08);
+    position: fixed;
+    top: 70px; 
+    left: 0;
+    transition: 0.3s;
+    z-index: 5;
+    overflow-y: auto;
+}
+
+.sidebar.collapsed {
+    width: 70px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px 20px;
+    font-size: 16px;
+    color: var(--text);
+    text-decoration: none;
+    transition: 0.25s;
+    white-space: nowrap;
+}
+
+.sidebar a:hover {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 0 10px rgba(13, 110, 253, 0.4); 
+    transform: translateX(3px); 
+}
+
+/* Penanda Menu Aktif yang Jelas */
+.sidebar .active {
+    background: var(--primary);
+    color: white;
+    /* Garis Kuning PENTING */
+    border-left: 5px solid var(--accent); 
+    padding-left: 15px; 
+    font-weight: bold;
+}
+
+.sidebar hr {
+    border-color: rgba(150, 150, 150, 0.2);
+    margin: 15px 10px;
+}
+
+/* ==== CONTENT ==== */
+.content {
+    margin-left: 230px;
+    padding: 30px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.sidebar.collapsed ~ .content {
+    margin-left: 70px;
+}
+
+/* ==== CARD STYLES ==== */
+.card-pro {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08); 
+    animation: fadeIn 0.5s ease;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* PENTING: Styling untuk Quick Info Cards */
+.card-info { 
+    background: var(--secondary-card);
+    border-left: 5px solid var(--primary);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    color: var(--text); 
+}
+
+/* PENTING: HERO SECTION CSS BARU & RAPI */
+.hero-section {
+    background: var(--primary); 
+    padding: 40px;
+    border-radius: 20px;
+    color: white;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative; 
+    overflow: hidden;
+}
+
+.hero-section .hero-icon {
+    color: rgba(255, 255, 255, 0.3); 
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    font-size: 150px; 
+    z-index: 1;
+}
+
+.card-pro:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+}
+
+/* UTILITIES & INPUT */
+.btn-pro {
+    background: var(--primary);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    color: white;
+    transition: 0.25s;
+}
+.btn-pro:hover {
+    transform: scale(1.03);
+}
+.input-hint {
+    font-size: 0.85em;
+    color: #6c757d;
+    display: block;
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+.dark .input-hint {
+    color: #aeb4ba;
+}
+input, select {
+    background: var(--card-bg);
+    color: var(--text);
+    border: 1px solid #ccc;
+    padding: 12px;
+    border-radius: 10px;
+    width: 100%;
+    box-sizing: border-box; 
+}

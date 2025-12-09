@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maternal Risk — Prediksi</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="model.js"></script> 
+</head>
+
+<body>
+
+  <div class="navbar-pro">
+      <span id="toggleSidebar" class="toggle-sidebar-btn">☰</span>
+      🤖 Prediksi Risiko Maternal
+      <div>
+        <button id="toggleDark" class="btn-pro me-2">🌙</button>
+        <button class="btn btn-danger" onclick="handleLogout()">🚪 Logout</button> 
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <div class="sidebar">
+      <a href="index.html" title="Halaman Utama">🏠 Dashboard</a>
+      <a href="analysis.html" title="Riwayat dan Grafik Prediksi">📈 Analisis Data</a>
+      <a href="predict.html" class="active" title="Lakukan Prediksi Risiko Ibu">🤖 Prediksi</a>
+        
+      <hr>
+        
+      <a href="help.html" title="Informasi Bantuan">💡 Bantuan</a>
+      <a href="about.html" title="Tentang Aplikasi">ℹ️ Tentang</a>
+    </div>
+
+    <div class="content"> 
+      <h2 class="mb-4">Lakukan Prediksi Risiko</h2>
+
+      <div class="card-pro p-4">
+        <h4 class="mb-3">Input Parameter Fisiologis</h4>
+        <div class="row">
+          
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Usia (Age)</label>
+            <input id="p_age" type="number" class="form-control" placeholder="Contoh: 25">
+            <small class="input-hint">Usia pasien (Tahun).</small>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Detak Jantung (Heart Rate)</label>
+            <input id="p_hr" type="number" class="form-control" placeholder="Contoh: 75">
+            <small class="input-hint">Detak jantung per menit.</small>
+          </div>
+
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Tekanan Darah Sistolik (Systolic - Sys)</label>
+            <input id="p_sys" type="number" class="form-control" placeholder="Contoh: 120">
+            <small class="input-hint">Tekanan darah atas (mmHg).</small>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Tekanan Darah Diastolik (Diastolic - Dia)</label>
+            <input id="p_dia" type="number" class="form-control" placeholder="Contoh: 80">
+            <small class="input-hint">Tekanan darah bawah (mmHg).</small>
+          </div>
+        </div>
+
+        <button class="btn btn-pro mt-3 w-100" onclick="makePrediction()">Lakukan Prediksi</button>
+      </div>
+
+      <h2 class="mb-3 mt-5">Hasil Prediksi</h2>
+      <div id="predResult">
+        <p class="text-muted">Hasil prediksi akan muncul di sini.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
